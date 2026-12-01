@@ -1,0 +1,46 @@
+.plot-surface {
+    width: min(var(--plot-width), calc(65vh * var(--plot-ratio)));
+    max-width: 100%;
+    margin-inline: auto;
+    position: relative;
+    line-height: 0;
+}
+.plot-surface img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 4px;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.plot-surface.can-pick img { cursor: crosshair; }
+.plot-markers { position: absolute; inset: 0; pointer-events: none; }
+.plot-marker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px #142335, 0 2px 6px #0008;
+    color: #171207;
+    font: 800 11px/1 system-ui, sans-serif;
+    box-sizing: border-box;
+}
+.plot-marker.reference { width: 20px; height: 20px; background: #ffc775; }
+.plot-marker.extracted { width: 10px; height: 10px; background: #1de0b5; }
+.plot-readout:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .8rem;
+    margin-top: .65rem;
+    color: #a2b4cc;
+    font: .75rem/1.4 system-ui, sans-serif;
+}
+.plot-readout b {
+    color: #43dac2;
+    font-family: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
