@@ -213,13 +213,6 @@
 .summary span { display: block; color: var(--muted); font-size: .71rem; }
 .summary strong { display: block; margin-top: .22rem; font-size: .9rem; line-height: 1.2; }
 .summary strong.ready { color: var(--teal); }
-.table-scroll { max-height: 320px; overflow: auto; border: 1px solid var(--edge); border-radius: 8px; }
-.coordinates { border-collapse: separate; border-spacing: 0; width: 100%; font: .78rem var(--mono); font-variant-numeric: tabular-nums; }
-.coordinates th, .coordinates td { padding: .52rem .55rem; text-align: right; white-space: nowrap; }
-.coordinates th { position: sticky; top: 0; background: #192b41; color: #b8c9de; }
-.coordinates td { border-top: 1px solid #233449; }
-.coordinates tbody tr:nth-child(even) { background: #132137; }
-.coordinates th:first-child, .coordinates td:first-child { text-align: left; }
 .results-empty { padding: .7rem; border: 1px dashed var(--edge); border-radius: 8px; color: var(--muted); font-size: .81rem; }
 .course-footer { color: var(--muted); border-top: 1px solid var(--edge); padding-top: .65rem; font-size: .73rem; }
 .course-footer span { color: #f1ce70; font-weight: 650; }

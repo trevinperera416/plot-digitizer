@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from math import hypot, isfinite
+from math import hypot, isfinite, log10
 
 
 type Pixel = tuple[float, float]
@@ -16,15 +16,24 @@ class Calibration:
     y_start: float
     x_span: float
     y_span: float
+    x_log: bool = False
+    y_log: bool = False
 
     @classmethod
     def from_points(
         cls,
         pixels: list[Pixel],
         values: tuple[float, float, float, float],
+        *,
+        x_log: bool = False,
+        y_log: bool = False,
     ) -> Calibration:
         x_first, x_second, y_first, y_second = pixels
         x_start, x_end, y_start, y_end = values
+        if not all(isfinite(value) for value in values):
+            raise ValueError("Enter finite values for both axes.")
+        x_start, x_end = (axis_value(value, x_log, "X") for value in (x_start, x_end))
+        y_start, y_end = (axis_value(value, y_log, "Y") for value in (y_start, y_end))
         x_span = x_end - x_start
         y_span = y_end - y_start
         if not all(isfinite(value) for value in (*values, x_span, y_span)):
@@ -47,7 +56,7 @@ class Calibration:
 
         return cls(
             x_first, y_first, (x_dx, x_dy), (y_dx, y_dy),
-            determinant, x_start, y_start, x_span, y_span,
+            determinant, x_start, y_start, x_span, y_span, x_log, y_log,
         )
 
     def convert(self, pixel: Pixel) -> tuple[float, float]:
@@ -57,4 +66,26 @@ class Calibration:
         # Resolve each displacement along its own axis, even if the image is tilted.
         x_fraction = ((px - self.x_reference[0]) * y_dy - (py - self.x_reference[1]) * y_dx) / self.determinant
         y_fraction = (x_dx * (py - self.y_reference[1]) - x_dy * (px - self.y_reference[0])) / self.determinant
-        return self.x_start + x_fraction * self.x_span, self.y_start + y_fraction * self.y_span
+        x = self.x_start + x_fraction * self.x_span
+        y = self.y_start + y_fraction * self.y_span
+        return (10 ** x if self.x_log else x), (10 ** y if self.y_log else y)
+
+    def to_pixel(self, coordinates: Pixel) -> Pixel:
+        x, y = coordinates
+        x_fraction = (axis_value(x, self.x_log, "X") - self.x_start) / self.x_span
+        y_fraction = (axis_value(y, self.y_log, "Y") - self.y_start) / self.y_span
+        x_dx, x_dy = self.x_direction
+        y_dx, y_dy = self.y_direction
+        x_px, x_py = self.x_reference
+        y_px, y_py = self.y_reference
+        y_at_x_reference = (x_dx * (x_py - y_py) - x_dy * (x_px - y_px)) / self.determinant
+        y_offset = y_fraction - y_at_x_reference
+        return x_px + x_fraction * x_dx + y_offset * y_dx, x_py + x_fraction * x_dy + y_offset * y_dy
+
+
+def axis_value(value: float, logarithmic: bool, axis: str) -> float:
+    if not isfinite(value):
+        raise ValueError(f"Enter a finite value for the {axis}-axis.")
+    if logarithmic and value <= 0:
+        raise ValueError(f"The logarithmic {axis}-axis requires values greater than zero.")
+    return log10(value) if logarithmic else value

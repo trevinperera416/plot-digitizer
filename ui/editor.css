@@ -1,0 +1,27 @@
+.coordinate-editor {
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid #263951;
+    border-radius: 8px;
+    color: #e8f0fa;
+    font: .76rem "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+}
+.coordinate-editor table { width: 100%; border-spacing: 0; table-layout: fixed; }
+.coordinate-editor th, .coordinate-editor td { padding: .36rem; text-align: right; overflow-wrap: anywhere; }
+.coordinate-editor th { position: sticky; top: 0; background: #192b41; color: #b8c9de; z-index: 1; }
+.coordinate-editor th:first-child, .coordinate-editor td:first-child { width: 2.7rem; text-align: left; }
+.coordinate-editor td { border-top: 1px solid #263951; }
+.coordinate-editor tbody tr:nth-child(even) { background: #132137; }
+.coordinate-editor input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .24rem .15rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    text-align: right;
+    font: inherit;
+}
+.coordinate-editor input:hover, .coordinate-editor input:focus { border-color: #43dac2; background: #0b1626; }
+.coordinate-editor input:focus { outline: 1px solid #43dac2; }

@@ -1,5 +1,7 @@
+.plot-viewport.zoomed { overflow: auto; max-height: 65vh; }
+.plot-stage { width: calc(100% * var(--plot-zoom, 1)); }
 .plot-surface {
-    width: min(var(--plot-width), calc(65vh * var(--plot-ratio)));
+    width: min(calc(var(--plot-width) * var(--plot-zoom)), calc(65vh * var(--plot-ratio) * var(--plot-zoom)));
     max-width: 100%;
     margin-inline: auto;
     position: relative;
